@@ -187,4 +187,4 @@ class PredictionModel:
         logger.info(f"Normalized prediction: {y_pred_norm:.7f}")
 
         y_pred = y_pred_norm * (self.y_max - self.y_min) + self.y_min
-        return max(0.0, y_pred)  # Pastikan prediksi tidak negatif
+        return max(0.0, float(np.ravel(y_pred)[0]))  # Pastikan prediksi tidak negatif
